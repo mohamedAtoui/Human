@@ -51,7 +51,7 @@ function CameraActions() {
     const offset = camera.position.clone().sub(controls.target);
     if (request.action === "reset") {
       controls.target.set(0, 0.6, 0);
-      camera.position.set(0, 0.8, 9.2);
+      camera.position.set(0, 0.8, 10.5);
     } else {
       if (request.action === "left" || request.action === "right") {
         offset.applyAxisAngle(new Vector3(0, 1, 0), request.action === "left" ? -0.25 : 0.25);
@@ -72,7 +72,7 @@ export function AnatomyScene() {
     <Canvas
       shadows
       fallback={<p role="status">{t("viewerUnavailable")}</p>}
-      camera={{ position: [0, 0.8, 9.2], fov: 35, near: 0.1, far: 100 }}
+      camera={{ position: [0, 0.8, 10.5], fov: 35, near: 0.1, far: 100 }}
       dpr={[1, 2]}
       gl={{ antialias: true, powerPreference: "high-performance" }}
       className="touch-none"
