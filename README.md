@@ -1,5 +1,7 @@
 # Anatomia 3D
 
+[Open the demo](https://mohamedatoui.github.io/Human/en/atlas/) · [Français](https://mohamedatoui.github.io/Human/fr/atlas/)
+
 A small French/English anatomy viewer with selectable structures, system filters,
 and layer controls. It currently renders **simplified geometric primitives**;
 it is an illustrative prototype, not a detailed anatomical atlas.
@@ -57,5 +59,4 @@ states, performance checks, and a per-asset license record. Z-Anatomy is a possi
 source, not an included dependency. See [ATTRIBUTION.md](ATTRIBUTION.md).
 
 Code is GPL-3.0-or-later. Keep source and attribution requirements with any future
-asset distribution. Deployment uses the standard Next.js build; no environment
-variables are needed for this prototype.
+asset distribution. The regular Next.js server needs no credentials.
