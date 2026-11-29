@@ -71,7 +71,8 @@ export function AnatomyScene() {
   return (
     <Canvas
       shadows
-      fallback={<p role="status">{t("viewerUnavailable")}</p>}
+      role="img"
+      aria-label={t("illustrative")}
       camera={{ position: [0, 0.8, 10.5], fov: 35, near: 0.1, far: 100 }}
       dpr={[1, 2]}
       gl={{ antialias: true, powerPreference: "high-performance" }}

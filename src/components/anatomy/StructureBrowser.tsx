@@ -11,9 +11,9 @@ export function StructureBrowser() {
   const selectedId = useAnatomyStore((s) => s.selectedId);
   const setSelected = useAnatomyStore((s) => s.setSelected);
   return (
-    <label className="flex flex-col gap-2 text-sm font-medium">
+    <label htmlFor="structure-browser" className="flex flex-col gap-2 text-sm font-medium">
       {t("browser")}
-      <select value={selectedId ?? ""} onChange={(event) => setSelected(event.target.value || null)}
+      <select id="structure-browser" value={selectedId ?? ""} onChange={(event) => setSelected(event.target.value || null)}
         className="w-full rounded-md border bg-background p-2 text-sm">
         <option value="">{t("chooseStructure")}</option>
         {STRUCTURES.map((structure) => (
