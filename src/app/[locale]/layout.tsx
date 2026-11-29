@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { DM_Sans, Libre_Baskerville } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -7,7 +7,8 @@ import { routing } from "@/i18n/routing";
 import { Header } from "@/components/layout/Header";
 import "../globals.css";
 
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
+const sans = DM_Sans({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
+const serif = Libre_Baskerville({ subsets: ["latin"], weight: ["400", "700"], display: "swap", variable: "--font-display" });
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -49,7 +50,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={inter.variable} suppressHydrationWarning>
+    <html lang={locale} className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
       <body className="min-h-dvh bg-background font-sans antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Header />

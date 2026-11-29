@@ -1,80 +1,61 @@
 # Anatomia 3D
 
-**Anatomia 3D** is a bilingual (French/English) interactive platform for learning human anatomy in three dimensions. Rotate, explore and virtually dissect every organ, bone and muscle — from desktop or mobile.
+A small French/English anatomy viewer with selectable structures, system filters,
+and layer controls. It currently renders **simplified geometric primitives**;
+it is an illustrative prototype, not a detailed anatomical atlas.
 
-Live stack:
+## Run locally
 
-- **Next.js 15** (App Router) + **React 18** + **TypeScript**
-- **Three.js** via **@react-three/fiber** + **@react-three/drei**
-- **Tailwind CSS 3** (shadcn-flavoured primitives)
-- **next-intl** for FR/EN routing and translations
-- **zustand** for 3D scene state
-
-## Getting started
+Node.js 22 and npm:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) — the middleware will redirect to `/fr` (default) or `/en` based on your `Accept-Language` header.
+Open `http://localhost:3000/en/atlas` or `/fr/atlas`. No credentials are required.
 
-Scripts:
-
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Start the dev server |
-| `npm run build` | Production build |
-| `npm run start` | Run the production build |
-| `npm run lint` | Lint with eslint-config-next |
-
-## Features
-
-- **11 anatomical systems** toggle on/off (skeletal, muscular, nervous, cardiovascular, respiratory, digestive, urinary, reproductive, endocrine, lymphatic, integumentary).
-- **Click-to-identify**: any structure you click opens a side panel with its name, description, and function in your current language.
-- **Layer peeling** slider takes you from skin → muscles → skeleton.
-- **Mobile-first**: touch rotate / pinch zoom, bottom-sheet UI under `md`, sticky header, precise mouse controls on desktop.
-- **Bilingual**: `/fr/*` and `/en/*` routes, one-click locale switch that preserves the current path.
-
-## 3D models
-
-The current build ships with a simplified illustrative anatomy model built from primitives, so the site is fully functional and deployable today. The data schema (`src/data/structures.ts`) is asset-agnostic — each structure has a `meshName` field matching the mesh name in a future glTF export.
-
-To upgrade to the full Z-Anatomy dataset:
-
-1. Export the Z-Anatomy Blender files to compressed glTF (`.glb`) with Draco + meshopt. One `.glb` per body system works best for progressive loading.
-2. Drop the files in `public/models/`.
-3. Replace the primitive renderer (`StructureMesh.tsx`) with a `useGLTF` loader that reads `meshName` from the scene graph — no other code changes are required. The catalog in `src/data/structures.ts` already maps `meshName` to localized metadata.
-
-See `ATTRIBUTION.md` for licensing details on Z-Anatomy assets.
-
-## Project structure
-
-```
-src/
-├── app/[locale]/            # Localized pages (home, atlas, about)
-├── components/
-│   ├── anatomy/             # 3D viewer + interactive UI
-│   ├── layout/              # Header, locale switcher
-│   └── ui/                  # Button, Card, Slider, ToggleChip
-├── data/                    # Systems + bilingual structures catalog
-├── i18n/                    # next-intl routing, request, messages (fr/en)
-├── lib/                     # cn() helper
-├── store/                   # zustand store for scene state
-└── middleware.ts            # next-intl locale middleware
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm start
 ```
 
-## Deployment
+## Explore
 
-This project is configured for [Vercel](https://vercel.com/). Pushing the branch `claude/3d-anatomy-website-OLEXF` will trigger an automatic preview deployment if the repo is already imported as a Vercel project.
+- Drag to orbit and scroll or pinch to zoom.
+- Select any catalog entry through the keyboard-accessible structure list.
+- Use the view buttons to rotate, zoom, and reset with Tab and Enter.
+- Toggle systems and adjust the skin/muscle/skeleton layers.
+- Read structure descriptions even if the browser cannot create the 3D view.
 
-No environment variables are required for v1.
+The interface labels the model as illustrative. Placement, proportions, and
+layers are simplified; do not use this viewer for clinical decisions or precise
+anatomical study.
 
-## License
+## Demo hosting
 
-- **Code**: GNU General Public License v3.0 — see `LICENSE`.
-- **Anatomical content**: GPL v3 (designed to integrate with [Z-Anatomy](https://www.z-anatomy.com/) assets).
+The Pages workflow exports both languages under `/Human/`; the root opens English.
+Enable GitHub Pages with **GitHub Actions** as the source, then run the deployment
+workflow. For the same build locally: `NEXT_PUBLIC_BASE_PATH=/Human npm run build:pages`.
+Static hosting uses explicit `/en/` and `/fr/` routes; browser language redirects
+require the regular Next.js server.
 
-## Disclaimer
+## Structure
 
-Anatomia 3D is an educational tool. It is not a substitute for medical advice or a clinical anatomy textbook.
+- `src/data/` — bilingual catalog and system definitions.
+- `src/components/anatomy/` — primitive scene, controls, and structure browser.
+- `src/i18n/` — English/French messages and routing.
+- `src/store/` — scene selection, filters, and view requests.
+- `public/models/` — reserved for future reviewed assets; no detailed model is bundled.
+
+## Model assets and attribution
+
+Detailed glTF assets would require a verified mesh-to-catalog mapping, loading
+states, performance checks, and a per-asset license record. Z-Anatomy is a possible
+source, not an included dependency. See [ATTRIBUTION.md](ATTRIBUTION.md).
+
+Code is GPL-3.0-or-later. Keep source and attribution requirements with any future
+asset distribution. Deployment uses the standard Next.js build; no environment
+variables are needed for this prototype.

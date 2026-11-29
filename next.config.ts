@@ -5,6 +5,12 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  ...(process.env.STATIC_EXPORT === "1" ? {
+    output: "export" as const,
+    basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",
+    trailingSlash: true,
+    images: { unoptimized: true },
+  } : {}),
   transpilePackages: ["three"],
   webpack: (config) => {
     // @react-three/drei pulls in hls.js as an optional peer via VideoTexture.
@@ -16,7 +22,7 @@ const nextConfig: NextConfig = {
     } as Record<string, string | false>;
     return config;
   },
-  async headers() {
+  ...(process.env.STATIC_EXPORT === "1" ? {} : { async headers() {
     return [
       {
         source: "/models/:path*",
@@ -25,7 +31,7 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
-  },
+  } }),
 };
 
 export default withNextIntl(nextConfig);
