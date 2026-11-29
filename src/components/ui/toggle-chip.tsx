@@ -17,16 +17,16 @@ export const ToggleChip = React.forwardRef<HTMLButtonElement, ToggleChipProps>(
       className={cn(
         "inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
         active
-          ? "border-border bg-card text-foreground"
+          ? "border-transparent bg-primary text-primary-foreground shadow-sm"
           : "border-border bg-background text-muted-foreground hover:bg-accent hover:text-accent-foreground",
         className
       )}
-      style={active && accent ? { ...style, borderColor: accent } : style}
+      style={active && accent ? { backgroundColor: accent, color: "#fff", borderColor: accent } : style}
       {...props}
     >
       <span
         className="h-2 w-2 rounded-full"
-        style={{ backgroundColor: accent ?? "currentColor", opacity: active ? 1 : 0.4 }}
+        style={{ backgroundColor: active ? "#fff" : accent ?? "currentColor" }}
       />
       {children}
     </button>

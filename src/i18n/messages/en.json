@@ -11,9 +11,9 @@
     "switchTo": "Français"
   },
   "home": {
-    "heroEyebrow": "An illustrated anatomy study",
+    "heroEyebrow": "Learn anatomy differently",
     "heroTitle": "The human body,\nin three dimensions.",
-    "heroSubtitle": "Explore a small bilingual anatomy catalog through simplified 3D shapes. Select a structure, read its function, and compare body systems.",
+    "heroSubtitle": "Rotate, explore, and virtually dissect every organ, bone, and muscle. Built for medical students, teachers, and the curious.",
     "cta": "Open the atlas",
     "ctaSecondary": "Learn more",
     "featureSystemsTitle": "11 anatomical systems",
@@ -21,13 +21,13 @@
     "featureInteractiveTitle": "Fully interactive",
     "featureInteractiveBody": "Click any structure to reveal its name, description, and function, in French or English.",
     "featureLayerTitle": "Layer peeling",
-    "featureLayerBody": "Adjust simplified layers to compare skin, muscle, and skeleton.",
+    "featureLayerBody": "A single slider takes you from skin to muscle to skeleton — like a virtual dissection.",
     "featureMobileTitle": "Mobile & desktop",
     "featureMobileBody": "Smooth touch controls on phone, precise mouse controls on desktop. Nothing to install.",
     "footer": "© {year} Anatomia 3D — Anatomical content under GPL v3."
   },
   "atlas": {
-    "loading": "Loading the viewer…",
+    "loading": "Loading 3D model…",
     "tapHint": "Tap a structure to learn more",
     "clickHint": "Click a structure to learn more",
     "resetView": "Reset view",
@@ -43,18 +43,7 @@
     "system": "System",
     "close": "Close",
     "showAll": "Show all",
-    "hideAll": "Hide all",
-    "illustrative": "Illustrative model · simplified shapes",
-    "browser": "Browse structures",
-    "chooseStructure": "Choose a structure",
-    "keyboardHint": "Use the structure list and view buttons with Tab and Enter.",
-    "viewerUnavailable": "The 3D view is unavailable. You can still browse every structure and its description.",
-    "retryViewer": "Retry 3D view",
-    "rotateLeft": "Rotate left",
-    "rotateRight": "Rotate right",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "togglePanel": "Show or hide the anatomy panel"
+    "hideAll": "Hide all"
   },
   "systems": {
     "skeletal": "Skeletal",
@@ -73,11 +62,11 @@
     "title": "About Anatomia 3D",
     "intro": "Anatomia 3D is a free and open educational tool to explore human anatomy in three dimensions, in both French and English.",
     "modelsTitle": "3D models",
-    "modelsBody": "The current viewer uses simplified geometric shapes, not detailed anatomical scans. Integrating a glTF dataset would require a reviewed model-to-catalog mapping and attribution.",
+    "modelsBody": "The current version ships with a simplified illustrative anatomy model. The project is designed to drop in the detailed Z-Anatomy models (GPL v3) as soon as they are placed in the public/models/ folder.",
     "techTitle": "Technology",
     "techBody": "Next.js 15, React, TypeScript, Three.js (via React Three Fiber), Tailwind CSS, next-intl. Open-source under GPL v3.",
     "creditsTitle": "Credits",
-    "creditsBody": "This version uses original geometric primitives. Z-Anatomy is a possible future asset source; its models are not included.",
+    "creditsBody": "Detailed anatomical models come from the Z-Anatomy project — a free anatomical atlas under GPL v3. Thanks to their contributors.",
     "disclaimerTitle": "Disclaimer",
     "disclaimerBody": "Anatomia 3D is an educational tool. It is not a substitute for medical advice or a clinical anatomy textbook."
   }

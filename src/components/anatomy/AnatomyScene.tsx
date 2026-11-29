@@ -1,13 +1,12 @@
 "use client";
 
-import { Canvas, useThree } from "@react-three/fiber";
+import { Canvas } from "@react-three/fiber";
 import { OrbitControls, ContactShadows, Html } from "@react-three/drei";
-import { Suspense, useEffect } from "react";
+import { Suspense } from "react";
 import { HumanModel } from "./HumanModel";
 import { useAnatomyStore } from "@/store/anatomyStore";
 import { STRUCTURES_BY_ID } from "@/data/structures";
 import { useLocale, useTranslations } from "next-intl";
-import { Vector3 } from "three";
 import type { AppLocale } from "@/i18n/routing";
 
 function HoveredLabel() {
@@ -42,38 +41,11 @@ function Loader() {
   );
 }
 
-function CameraActions() {
-  const request = useAnatomyStore((state) => state.viewRequest);
-  const camera = useThree((state) => state.camera);
-  const controls = useThree((state) => state.controls) as unknown as { target: Vector3; update: () => void } | null;
-  useEffect(() => {
-    if (!controls || request.sequence === 0) return;
-    const offset = camera.position.clone().sub(controls.target);
-    if (request.action === "reset") {
-      controls.target.set(0, 0.6, 0);
-      camera.position.set(0, 0.8, 10.5);
-    } else {
-      if (request.action === "left" || request.action === "right") {
-        offset.applyAxisAngle(new Vector3(0, 1, 0), request.action === "left" ? -0.25 : 0.25);
-      } else {
-        const length = Math.min(14, Math.max(2, offset.length() * (request.action === "in" ? 0.8 : 1.25)));
-        offset.setLength(length);
-      }
-      camera.position.copy(controls.target).add(offset);
-    }
-    controls.update();
-  }, [request, camera, controls]);
-  return null;
-}
-
 export function AnatomyScene() {
-  const t = useTranslations("atlas");
   return (
     <Canvas
       shadows
-      role="img"
-      aria-label={t("illustrative")}
-      camera={{ position: [0, 0.8, 10.5], fov: 35, near: 0.1, far: 100 }}
+      camera={{ position: [0, 1.2, 5.5], fov: 35, near: 0.1, far: 100 }}
       dpr={[1, 2]}
       gl={{ antialias: true, powerPreference: "high-performance" }}
       className="touch-none"
@@ -104,13 +76,12 @@ export function AnatomyScene() {
         far={6}
       />
 
-      <CameraActions />
       <OrbitControls
         makeDefault
         enableDamping
         dampingFactor={0.08}
         minDistance={2}
-        maxDistance={14}
+        maxDistance={10}
         target={[0, 0.6, 0]}
       />
     </Canvas>
