@@ -25,7 +25,7 @@ export default async function HomePage({
   return (
     <div>
       <section className="relative overflow-hidden">
-        <div className="specimen-grid absolute inset-0 -z-10" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_hsl(var(--primary)/0.12),_transparent_60%)]" />
         <div className="container mx-auto flex flex-col items-start gap-8 px-4 py-16 md:py-24 lg:flex-row lg:items-center">
           <div className="flex-1">
             <div className="inline-flex items-center gap-2 rounded-full border bg-background/60 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur">
@@ -51,7 +51,7 @@ export default async function HomePage({
             </div>
           </div>
           <div className="relative w-full flex-1 lg:max-w-xl">
-            <div className="aspect-square w-full overflow-hidden specimen-plate border">
+            <div className="aspect-square w-full overflow-hidden rounded-3xl border bg-gradient-to-br from-primary/10 via-background to-secondary shadow-xl">
               <div className="flex h-full w-full items-center justify-center p-10">
                 <HeroIllustration />
               </div>
@@ -63,7 +63,7 @@ export default async function HomePage({
       <section className="border-t bg-muted/30">
         <div className="container mx-auto grid gap-5 px-4 py-16 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((f) => (
-            <Card key={f.title} className="feature-note">
+            <Card key={f.title} className="animate-fade-in">
               <CardContent className="p-5">
                 <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
                   <f.icon className="h-5 w-5" />

@@ -4,11 +4,11 @@
 
 @layer base {
   :root {
-    --background: 42 35% 97%;
+    --background: 0 0% 100%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
-    --primary: 8 49% 35%;
+    --primary: 346 77% 49%;
     --primary-foreground: 0 0% 100%;
     --secondary: 210 40% 96%;
     --secondary-foreground: 222 47% 11%;
@@ -18,7 +18,7 @@
     --accent-foreground: 222 47% 11%;
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 8 49% 35%;
+    --ring: 346 77% 49%;
     --radius: 0.75rem;
   }
 
@@ -59,18 +59,3 @@
     border-radius: 3px;
   }
 }
-
-/* A quiet specimen-sheet treatment: ink, paper, and anatomical red. */
-h1, h2 { font-family: var(--font-display), Georgia, serif; font-weight: 400; }
-.specimen-grid { background-image: linear-gradient(hsl(var(--border) / .3) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / .3) 1px, transparent 1px); background-size: 32px 32px; }
-.specimen-plate { background: hsl(var(--card)); border-radius: 3px; box-shadow: 8px 8px 0 hsl(var(--border) / .5); }
-.feature-note { border-radius: 2px; box-shadow: none; background: transparent; }
-.model-caption { position: absolute; bottom: 16px; left: 16px; max-width: 70%; color: hsl(var(--muted-foreground)); font-size: 11px; letter-spacing: .04em; }
-.viewer-navigation { position: absolute; bottom: 48px; left: 16px; display: flex; border: 1px solid hsl(var(--border)); background: hsl(var(--background)); }
-.viewer-navigation button { width: 38px; height: 38px; border-right: 1px solid hsl(var(--border)); }
-.viewer-navigation button:last-child { border-right: 0; }
-.viewer-navigation button:hover { background: hsl(var(--secondary)); }
-.viewer-fallback { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 32px; text-align: center; }
-.viewer-fallback button { border: 1px solid hsl(var(--border)); padding: 8px 16px; }
-:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
