@@ -34,6 +34,14 @@ The interface labels the model as illustrative. Placement, proportions, and
 layers are simplified; do not use this viewer for clinical decisions or precise
 anatomical study.
 
+## Demo hosting
+
+The Pages workflow exports both languages under `/Human/`; the root opens English.
+Enable GitHub Pages with **GitHub Actions** as the source, then run the deployment
+workflow. For the same build locally: `NEXT_PUBLIC_BASE_PATH=/Human npm run build:pages`.
+Static hosting uses explicit `/en/` and `/fr/` routes; browser language redirects
+require the regular Next.js server.
+
 ## Structure
 
 - `src/data/` — bilingual catalog and system definitions.
