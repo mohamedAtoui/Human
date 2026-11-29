@@ -26,7 +26,7 @@ export function OrganInfoPanel() {
   }
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-sm animate-slide-up">
+    <div aria-live="polite" className="flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-sm animate-slide-up">
       <div
         className="flex items-start justify-between gap-2 border-b p-4"
         style={{ background: `linear-gradient(135deg, ${SYSTEM_COLORS[structure.system]}22, transparent)` }}

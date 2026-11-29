@@ -1,7 +1,11 @@
 import { create } from "zustand";
 import { SYSTEM_IDS, type SystemId } from "@/data/systems";
 
+export type ViewAction = "left" | "right" | "in" | "out" | "reset";
+
 interface AnatomyState {
+  viewRequest: { action: ViewAction; sequence: number };
+  requestView: (action: ViewAction) => void;
   selectedId: string | null;
   hoveredId: string | null;
   visibleSystems: Record<SystemId, boolean>;
@@ -17,6 +21,8 @@ interface AnatomyState {
 const allSystemsOn = Object.fromEntries(SYSTEM_IDS.map((s) => [s, true])) as Record<SystemId, boolean>;
 
 export const useAnatomyStore = create<AnatomyState>((set) => ({
+  viewRequest: { action: "reset", sequence: 0 },
+  requestView: (action) => set((state) => ({ viewRequest: { action, sequence: state.viewRequest.sequence + 1 } })),
   selectedId: null,
   hoveredId: null,
   visibleSystems: allSystemsOn,
